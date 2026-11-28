@@ -126,9 +126,6 @@ def resuelve_turno(partida: dict) -> bool:
 
     Lanza `ValueError` si no hay exactamente dos cartas pendientes.
     """
-  
-def resuelve_turno(partida: dict) -> bool:
-
     if len(partida["pendientes"]) != 2:
         raise ValueError("Deben haber dos cartas pendientes")
 
