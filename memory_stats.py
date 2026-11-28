@@ -34,7 +34,30 @@ Partida = NamedTuple("Partida", [
 
 def lee_partidas(ruta: str) -> list:
     """Ejercicio 1."""
-    raise NotImplementedError
+    partidas = []
+    with open(ruta, 'r', encoding='UTF-8') as f:
+        lector = csv.reader(f, delimiter=',')
+        next(lector)
+        for id_partida, jugador, fecha, filas, columnas, movimientos, parejas, segundos, dificultad in lector:
+            id_partida = str(id_partida).strip()
+            jugador = str(jugador).strip()
+            fecha = datetime.strptime(fecha, '%Y-%m-%d %H:%M')
+            filas = int(filas)
+            columnas = int(columnas)
+            movimientos = int(movimientos)
+            parejas = int(parejas)
+            segundos = int(segundos)
+            dificultad = str(dificultad).strip()
+            tablero = crea_tablero(filas, columnas)
+            partida = Partida(id_partida, jugador, fecha, tablero, movimientos, parejas, segundos, dificultad)
+            partidas.append(partida)
+    return partidas
+
+
+def crea_tablero(filas, columnas):
+    tablero = Tablero(filas, columnas)
+    return tablero
+
 
 
 def ranking(partidas: list, dificultad: Optional[str] = None, n: int = 3) -> list:
