@@ -98,21 +98,64 @@ def descubre_carta(partida: dict, fila: int, columna: int) -> bool:
     - la carta no está OCULTA (ya está visible o encontrada), o
     - ya hay dos cartas pendientes.
     """
-    # TODO
-    raise NotImplementedError
+  
+    if fila < 0 or fila >= len(partida["tablero"]):
+        return False
+
+    if columna < 0 or columna >= len(partida["tablero"][fila]):
+        return False
+
+    if len(partida["pendientes"]) >= 2:
+        return False
+
+    if partida["tablero"][fila][columna]["estado"] != OCULTA:
+        return False
+
+    partida["tablero"][fila][columna]["estado"] = VISIBLE
+    partida["pendientes"].append((fila, columna))
+    return True
+
+    
 
 
 def resuelve_turno(partida: dict) -> bool:
     """Resuelve el turno con las dos cartas pendientes. Devuelve True si son pareja.
-
     - Si tienen el mismo símbolo, las dos pasan a ENCONTRADA y "parejas" sube en 1.
     - Si no, las dos vuelven a OCULTA.
     - En los dos casos "movimientos" sube en 1 y "pendientes" queda vacía.
 
     Lanza `ValueError` si no hay exactamente dos cartas pendientes.
     """
-    # TODO
-    raise NotImplementedError
+  
+def resuelve_turno(partida: dict) -> bool:
+
+    if len(partida["pendientes"]) != 2:
+        raise ValueError("Deben haber dos cartas pendientes")
+
+    fila1 = partida["pendientes"][0][0]
+    columna1 = partida["pendientes"][0][1]
+
+    fila2 = partida["pendientes"][1][0]
+    columna2 = partida["pendientes"][1][1]
+
+    carta1 = partida["tablero"][fila1][columna1]
+    carta2 = partida["tablero"][fila2][columna2]
+
+    if carta1["simbolo"] == carta2["simbolo"]:
+        carta1["estado"] = ENCONTRADA
+        carta2["estado"] = ENCONTRADA
+        partida["parejas"] = partida["parejas"] + 1
+        resultado = True
+
+    else:
+        carta1["estado"] = OCULTA
+        carta2["estado"] = OCULTA
+        resultado = False
+
+    partida["movimientos"] = partida["movimientos"] + 1
+    partida["pendientes"] = []
+
+    return resultado
 
 
 def ha_ganado(partida: dict) -> bool:
