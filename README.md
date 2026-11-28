@@ -331,3 +331,13 @@ Las partidas por mes del jugador Nadie son:
 - Uso correcto de las recomendaciones vistas en teoría.
 - Se valorará positivamente ampliar el juego (tamaños de tablero, contador de tiempo,
   marcador persistente) siempre que no rompa la API que espera el motor.
+
+  ## Integrantes del grupo
+
+**Grupo:** QuadCore
+
+- Claudia Santamaría Pérez
+- Beatriz Vicente Jerez
+- Laura Romero Ocaña
+- Inés Muñóz Mérida
+
