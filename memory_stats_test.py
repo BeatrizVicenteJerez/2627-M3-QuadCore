@@ -1,6 +1,6 @@
 from memory_stats import *
 
-def test_lee_partidas(ruta: str):
+def test_lee_partidas():
     datos = lee_partidas('./data/partidas.csv')
 
     print(f'La cantidad de partidas leídas han sido: {len(datos)}')
