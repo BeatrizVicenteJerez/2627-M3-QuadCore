@@ -65,9 +65,24 @@ def ranking(partidas: list, dificultad: Optional[str] = None, n: int = 3) -> lis
     raise NotImplementedError
 
 
-def jugador_con_mas_victorias(partidas: list) -> tuple:
-    """Ejercicio 3."""
-    raise NotImplementedError
+def esta_terminada(partida: Partida) -> bool:
+    total = partida.tablero.filas * partida.tablero.columnas // 2
+    return partida.parejas == total
+
+
+def jugador_con_mas_victorias(partidas: list[Partida]) -> tuple[str, int]:
+    """Ejercicio 3"""
+    victorias = {}
+    for partida in partidas:
+        if esta_terminada(partida):
+            victorias[partida.jugador] = victorias.get(partida.jugador, 0) + 1
+
+    if len(victorias) == 0:
+        return (None, 0)
+
+    # Más victorias primero (-v) y, a igualdad, orden alfabético (jugador)
+    ordenados = sorted(victorias.items(), key=lambda par: (-par[1], par[0]))
+    return ordenados[0]
 
 
 def mejor_tiempo_por_tablero(partidas: list) -> dict:
@@ -75,6 +90,14 @@ def mejor_tiempo_por_tablero(partidas: list) -> dict:
     raise NotImplementedError
 
 
-def partidas_por_mes(partidas: list, jugador: Optional[str] = None) -> dict:
-    """Ejercicio 5."""
-    raise NotImplementedError
+
+def partidas_por_mes(partidas: list[Partida], jugador: str = None) -> dict[str, int]:
+    """Ejercicio 5 ."""
+    cuenta = {}
+    for partida in partidas:
+        if jugador is None or partida.jugador == jugador:
+            mes = partida.fecha.strftime("%Y-%m")
+            cuenta[mes] = cuenta.get(mes, 0) + 1
+
+    return dict(sorted(cuenta.items()))
+ 
