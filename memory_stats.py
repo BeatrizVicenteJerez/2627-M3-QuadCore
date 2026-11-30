@@ -68,18 +68,21 @@ def ranking(partidas: list, dificultad: Optional[str] = None, n: int = 3) -> lis
     validas = []
 
     for p in partidas:
-        if esta_terminada(p) and (dificultad is None or p.dificultad == dificultad):
-            validas.append(p)
+        if esta_terminada(p):
+            if dificultad is None or p.dificultad == dificultad:
+                validas.append(p)
 
     ordenadas = sorted(
         validas,
         key=lambda p: (p.movimientos, p.segundos, p.fecha)
     )
 
-    return [
-        (p.jugador, p.movimientos, p.segundos)
-        for p in ordenadas[:n]
-    ]
+    res = []
+
+    for p in ordenadas[:n]:
+        res.append((p.jugador, p.movimientos, p.segundos))
+
+    return res
 
 def esta_terminada(partida: Partida) -> bool:
     total = partida.tablero.filas * partida.tablero.columnas // 2
