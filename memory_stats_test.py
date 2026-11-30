@@ -15,6 +15,16 @@ def test_lee_partidas():
     print('Las dos últimas partidas leídas son:')
     print(datos[-2:])
 
+## Test ejercicio 2
+def test_ranking(partidas, dificultad=None, n=3):
+    print("TEST ranking")
+    print(f"Las {n} mejores partidas de dificultad {dificultad} son:")
+
+    resultado = ranking(partidas, dificultad, n)
+
+    for jugador, movimientos, segundos in resultado:
+        print(f"{jugador} con {movimientos} movimientos en {segundos} segundos.")
+
 
 ##Test ejercicio 3 
 def test_jugador_con_mas_victorias(partidas):
@@ -35,16 +45,21 @@ def test_partidas_por_mes(partidas, jugador=None):
 
 if __name__ == "__main__":
     partidas = lee_partidas("./data/partidas.csv")
-##test 1 
-     test_lee_partidas()
-
-
-##test 3
+    ##test 1 
+    test_lee_partidas()
+    
+    ## Test 2
+    print()
+    test_ranking(partidas)
+    test_ranking(partidas, "DIFICIL")
+    test_ranking(partidas, "FACIL", 5)
+    ##test 3
+    
     print()
     test_jugador_con_mas_victorias(partidas)
     test_jugador_con_mas_victorias([])
 
-##test 5 
+    ##test 5 
     print()
     test_partidas_por_mes(partidas)
     test_partidas_por_mes(partidas, "Bruno Salas")
