@@ -62,8 +62,24 @@ def crea_tablero(filas, columnas):
 
 def ranking(partidas: list, dificultad: Optional[str] = None, n: int = 3) -> list:
     """Ejercicio 2."""
-    raise NotImplementedError
+    if n <= 0:
+        return []
 
+    validas = []
+
+    for p in partidas:
+        if esta_terminada(p) and (dificultad is None or p.dificultad == dificultad):
+            validas.append(p)
+
+    ordenadas = sorted(
+        validas,
+        key=lambda p: (p.movimientos, p.segundos, p.fecha)
+    )
+
+    return [
+        (p.jugador, p.movimientos, p.segundos)
+        for p in ordenadas[:n]
+    ]
 
 def esta_terminada(partida: Partida) -> bool:
     total = partida.tablero.filas * partida.tablero.columnas // 2
