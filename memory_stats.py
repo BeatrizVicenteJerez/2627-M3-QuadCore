@@ -106,9 +106,15 @@ def jugador_con_mas_victorias(partidas: list[Partida]) -> tuple[str, int]:
 
 def mejor_tiempo_por_tablero(partidas: list) -> dict:
     """Ejercicio 4."""
-    raise NotImplementedError
+    res = {}
 
+    ordenadas = sorted(partidas, key=lambda p: (p.segundos, p.fecha))
 
+    for p in ordenadas:
+        if esta_terminada(p) and p.tablero not in res:
+            res[p.tablero] = (p.jugador, p.segundos)
+
+    return res
 
 def partidas_por_mes(partidas: list[Partida], jugador: str = None) -> dict[str, int]:
     """Ejercicio 5 ."""
