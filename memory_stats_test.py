@@ -1,10 +1,17 @@
-from memory_stats import *
+from memory_stats import (
+    jugador_con_mas_victorias,
+    lee_partidas,
+    mejor_tiempo_por_tablero,
+    partidas_por_mes,
+    ranking,
+)
 
 # Escribe aquí una función de prueba por ejercicio (test_lee_partidas, ...) y llámalas desde
 # el bloque de abajo con los parámetros de los «Resultados esperados» del README.
 
 ## Test ejercicio 1
 def test_lee_partidas():
+    """Comprueba la lectura de las partidas del CSV."""
     datos = lee_partidas('./data/partidas.csv')
 
     print(f'La cantidad de partidas leídas han sido: {len(datos)}')
@@ -17,6 +24,7 @@ def test_lee_partidas():
 
 ## Test ejercicio 2
 def test_ranking(partidas, dificultad=None, n=3):
+    """Muestra el ranking de las mejores partidas."""
     print("TEST ranking")
     print(f"Las {n} mejores partidas de dificultad {dificultad} son:")
 
@@ -28,12 +36,14 @@ def test_ranking(partidas, dificultad=None, n=3):
 
 ## Test ejercicio 3 
 def test_jugador_con_mas_victorias(partidas):
+    """Comprueba el jugador con más victorias."""
     print('TEST 3 jugador_con_mas_victorias')
     jugador, victorias = jugador_con_mas_victorias(partidas)
     print(f'El jugador con más victorias es {jugador} con {victorias} partidas terminadas.')
 
 ## Test ejercicio 4
 def test_mejor_tiempo_por_tablero(partidas):
+    """Muestra el mejor tiempo de cada tablero."""
     print("TEST 4 mejor_tiempo_por_tablero")
 
     resultado = mejor_tiempo_por_tablero(partidas)
@@ -45,6 +55,7 @@ def test_mejor_tiempo_por_tablero(partidas):
 
 ## Test ejercicio 5 
 def test_partidas_por_mes(partidas, jugador=None):
+     """Comprueba el número de partidas por mes."""
     print('TEST 5 partidas_por_mes')
     print(f'Las partidas por mes del jugador {jugador} son:')
     resultado = partidas_por_mes(partidas, jugador)
