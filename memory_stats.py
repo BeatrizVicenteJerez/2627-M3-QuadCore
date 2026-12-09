@@ -13,7 +13,7 @@ memory_stats_test.py y ejecuta ese módulo para probarlas.
 
 import csv
 from datetime import datetime
-from typing import NamedTuple, Optional
+from typing import NamedTuple
 
 Tablero = NamedTuple("Tablero", [
     ("filas", int),
@@ -60,7 +60,7 @@ def crea_tablero(filas, columnas):
 
 
 
-def ranking(partidas: list, dificultad: Optional[str] = None, n: int = 3) -> list:
+def ranking(partidas: list, dificultad: str | None = None, n: int = 3) -> list:
     """Ejercicio 2."""
     if n <= 0:
         return []
