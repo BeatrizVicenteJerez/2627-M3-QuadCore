@@ -341,3 +341,7 @@ Las partidas por mes del jugador Nadie son:
 - Laura Romero Ocaña
 - Inés Muñóz Mérida
 
+## Uso IA 
+Para algunas partes de la implementación y revisión de las pruebas hemos utilizado ChatGPT como herramienta de apoyo. Después hemos comprobado el funcionamiento del código y del juego realizando distintas pruebas.
+
+
