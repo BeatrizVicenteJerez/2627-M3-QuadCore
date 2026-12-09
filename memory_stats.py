@@ -68,9 +68,8 @@ def ranking(partidas: list, dificultad: Optional[str] = None, n: int = 3) -> lis
     validas = []
 
     for p in partidas:
-        if esta_terminada(p):
-            if dificultad is None or p.dificultad == dificultad:
-                validas.append(p)
+        if esta_terminada(p) and (dificultad is None or p.dificultad == dificultad):
+            validas.append(p)
 
     ordenadas = sorted(
         validas,
@@ -116,7 +115,7 @@ def mejor_tiempo_por_tablero(partidas: list) -> dict:
 
     return res
 
-def partidas_por_mes(partidas: list[Partida], jugador: str = None) -> dict[str, int]:
+def partidas_por_mes(partidas: list[Partida], jugador: str | None = None) -> dict[str, int]:
     """Ejercicio 5 ."""
     cuenta = {}
     for partida in partidas:
