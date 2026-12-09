@@ -55,10 +55,11 @@ def test_mejor_tiempo_por_tablero(partidas):
 
 ## Test ejercicio 5 
 def test_partidas_por_mes(partidas, jugador=None):
-     """Comprueba el número de partidas por mes."""
+    """Comprueba el número de partidas por mes."""
     print('TEST 5 partidas_por_mes')
     print(f'Las partidas por mes del jugador {jugador} son:')
     resultado = partidas_por_mes(partidas, jugador)
+
     for mes, numero in resultado.items():
         print(f'{mes}: {numero}')
 
