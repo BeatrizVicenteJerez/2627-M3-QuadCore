@@ -3,7 +3,7 @@ from memory_stats import *
 # Escribe aquí una función de prueba por ejercicio (test_lee_partidas, ...) y llámalas desde
 # el bloque de abajo con los parámetros de los «Resultados esperados» del README.
 
-##test ejercicio 1
+## Test ejercicio 1
 def test_lee_partidas():
     datos = lee_partidas('./data/partidas.csv')
 
@@ -26,14 +26,24 @@ def test_ranking(partidas, dificultad=None, n=3):
         print(f"{jugador} con {movimientos} movimientos en {segundos} segundos.")
 
 
-##Test ejercicio 3 
+## Test ejercicio 3 
 def test_jugador_con_mas_victorias(partidas):
     print('TEST 3 jugador_con_mas_victorias')
     jugador, victorias = jugador_con_mas_victorias(partidas)
     print(f'El jugador con más victorias es {jugador} con {victorias} partidas terminadas.')
 
+## Test ejercicio 4
+def test_mejor_tiempo_por_tablero(partidas):
+    print("TEST 4 mejor_tiempo_por_tablero")
 
-###Test ejercicio 5 
+    resultado = mejor_tiempo_por_tablero(partidas)
+
+    for tablero, datos in resultado.items():
+        jugador, segundos = datos
+        print(f"Tablero {tablero}: {jugador} en {segundos} segundos.")
+
+
+## Test ejercicio 5 
 def test_partidas_por_mes(partidas, jugador=None):
     print('TEST 5 partidas_por_mes')
     print(f'Las partidas por mes del jugador {jugador} son:')
@@ -45,7 +55,7 @@ def test_partidas_por_mes(partidas, jugador=None):
 
 if __name__ == "__main__":
     partidas = lee_partidas("./data/partidas.csv")
-    ##test 1 
+    ## Test 1 
     test_lee_partidas()
     
     ## Test 2
@@ -53,13 +63,18 @@ if __name__ == "__main__":
     test_ranking(partidas)
     test_ranking(partidas, "DIFICIL")
     test_ranking(partidas, "FACIL", 5)
-    ##test 3
     
+    ## Test 3
     print()
     test_jugador_con_mas_victorias(partidas)
     test_jugador_con_mas_victorias([])
 
-    ##test 5 
+    ## Test 4
+    print()
+    test_mejor_tiempo_por_tablero(partidas)
+    test_mejor_tiempo_por_tablero([])
+
+    ## Test 5 
     print()
     test_partidas_por_mes(partidas)
     test_partidas_por_mes(partidas, "Bruno Salas")
